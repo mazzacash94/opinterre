@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>ò Pinterrè — Ristorante · Ponza · Menù</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    /* --- navy notte (dal logo) --- */
+    --navy-0:#0c2a52;        /* centro luminoso */
+    --navy-1:#0a2142;        /* corpo */
+    --navy-2:#071a35;        /* profondo */
+    --navy-3:#050f22;        /* bordi / pannelli */
+    --panel:#0a1e3c;         /* callout / badge */
+
+    /* --- oro --- */
+    --gold:#c9a24e;
+    --gold-lt:#e9d39a;
+    --gold-dk:#9a7634;
+    --gold-soft:rgba(201,162,78,.20);
+    --gold-soft-2:rgba(201,162,78,.40);
+
+    /* --- testo --- */
+    --ivory:#f3ead4;         /* nomi piatti */
+    --cream:#cdbb90;         /* descrizioni / muted */
+    --gold-grad:linear-gradient(180deg,#f6e6b4 0%,#dcb968 34%,#bd923f 60%,#ecd693 100%);
+
+    --col:486px;
+    --pad:28px;
+    --serif-display:'Cinzel', serif;
+    --serif-text:'Cormorant Garamond', serif;
+  }
+
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; }
+  body{
+    font-family:var(--serif-text);
+    color:var(--ivory);
+    background:
+      radial-gradient(135% 95% at 50% -5%, #103257 0%, var(--navy-1) 40%, var(--navy-2) 74%, var(--navy-3) 100%);
+    background-attachment:fixed;
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    display:flex;
+    justify-content:center;
+  }
+
+  .stage{ position:relative; width:100%; min-height:100vh; }
+
+  .sheet{
+    position:relative;
+    max-width:var(--col);
+    margin:0 auto;
+    padding:0 0 78px;
+    background:linear-gradient(180deg, rgba(8,26,53,0) 0%, rgba(5,15,34,.34) 100%);
+    box-shadow:
+      inset 0 0 0 1px var(--gold-soft),
+      0 40px 130px rgba(0,0,0,.55);
+    overflow:hidden;
+  }
+
+  /* gold metallic helper */
+  .au{
+    background:var(--gold-grad);
+    -webkit-background-clip:text; background-clip:text;
+    color:transparent;
+  }
+
+  /* ============ HERO ============ */
+  .hero{
+    text-align:center;
+    padding:40px var(--pad) 26px;
+    position:relative;
+  }
+  .brand-plate{
+    position:relative;
+    max-width:340px;
+    margin:0 auto;
+    line-height:0;
+    box-shadow:0 26px 70px rgba(0,0,0,.5);
+  }
+  .brand-plate img{ width:100%; display:block; }
+  .brand-plate .frame{
+    position:absolute; inset:13px; pointer-events:none;
+    border:1px solid rgba(233,211,154,.5);
+  }
+  .brand-plate .frame::before{
+    content:""; position:absolute; inset:5px;
+    border:1px solid rgba(233,211,154,.22);
+  }
+  .brand-plate .corner{
+    position:absolute; width:13px; height:13px; pointer-events:none;
+    border:0 solid var(--gold-lt);
+  }
+  .brand-plate .corner.tl{ top:7px; left:7px; border-top-width:1.5px; border-left-width:1.5px; }
+  .brand-plate .corner.tr{ top:7px; right:7px; border-top-width:1.5px; border-right-width:1.5px; }
+  .brand-plate .corner.bl{ bottom:7px; left:7px; border-bottom-width:1.5px; border-left-width:1.5px; }
+  .brand-plate .corner.br{ bottom:7px; right:7px; border-bottom-width:1.5px; border-right-width:1.5px; }
+
+  .hero-rule{
+    display:flex; align-items:center; justify-content:center; gap:15px;
+    margin:30px auto 0; max-width:320px;
+  }
+  .hero-rule::before,.hero-rule::after{
+    content:""; height:1px; flex:1;
+    background:linear-gradient(90deg, transparent, var(--gold-soft-2));
+  }
+  .hero-rule::after{ transform:scaleX(-1); }
+  .hero-rule span{
+    font-family:var(--serif-display);
+    font-weight:500;
+    font-size:11.5px; letter-spacing:.36em; text-indent:.36em;
+    white-space:nowrap;
+  }
+  .subbrand{
+    margin:15px 0 0;
+    font-family:var(--serif-display);
+    font-weight:400;
+    font-size:11.5px; letter-spacing:.30em; text-indent:.30em;
+    color:var(--cream);
+  }
+  .tagline{
+    margin:20px 0 4px;
+    font-style:italic;
+    font-size:19px;
+    letter-spacing:.04em;
+    color:var(--gold-lt);
+  }
+  .tagline b{ font-style:normal; font-weight:600; }
+
+  /* ============ STICKY NAV ============ */
+  .nav{
+    position:sticky; top:0; z-index:40;
+    background:linear-gradient(180deg, #081a36 0%, #061327 100%);
+    border-top:1px solid var(--gold-soft);
+    border-bottom:1px solid var(--gold-soft);
+    box-shadow:0 10px 28px rgba(0,0,0,.42);
+  }
+  .nav-inner{
+    display:flex; gap:2px;
+    overflow-x:auto; scrollbar-width:none;
+    padding:0 12px;
+    -webkit-overflow-scrolling:touch;
+  }
+  .nav-inner::-webkit-scrollbar{ display:none; }
+  .nav button{
+    flex:0 0 auto;
+    appearance:none; background:none; border:none; cursor:pointer;
+    font-family:var(--serif-display);
+    font-weight:500;
+    font-size:11.5px; letter-spacing:.18em; text-indent:.18em;
+    color:var(--cream);
+    padding:15px 13px 13px;
+    position:relative;
+    transition:color .2s ease;
+    white-space:nowrap;
+  }
+  .nav button::after{
+    content:""; position:absolute; left:13px; right:13px; bottom:0; height:2px;
+    background:var(--gold); transform:scaleX(0); transform-origin:center;
+    transition:transform .25s ease;
+  }
+  .nav button.active{ color:var(--gold-lt); }
+  .nav button.active::after{ transform:scaleX(1); }
+
+  /* ============ SECTIONS ============ */
+  .course{ padding:42px var(--pad) 6px; scroll-margin-top:58px; }
+  .course-head{ text-align:center; margin:0 0 24px; }
+  .course-kicker{
+    display:block;
+    font-family:var(--serif-display);
+    font-weight:500; font-size:10.5px;
+    letter-spacing:.34em; text-indent:.34em;
+    color:var(--cream);
+    margin:0 0 9px;
+  }
+  .course-title{
+    font-family:var(--serif-display);
+    font-weight:600;
+    font-size:clamp(30px,8.5vw,40px);
+    letter-spacing:.08em; text-indent:.08em;
+    margin:0; line-height:1;
+  }
+  .course-glyph{
+    display:flex; align-items:center; justify-content:center; gap:12px;
+    margin-top:14px;
+  }
+  .course-glyph::before,.course-glyph::after{
+    content:""; height:1px; width:42px;
+    background:linear-gradient(90deg, transparent, var(--gold-soft-2));
+  }
+  .course-glyph::after{ transform:scaleX(-1); }
+  .course-glyph i{
+    width:7px; height:7px; transform:rotate(45deg);
+    border:1px solid var(--gold-soft-2);
+    background:var(--gold-soft);
+  }
+
+  .subhead{
+    font-family:var(--serif-display);
+    font-weight:500;
+    font-size:12px; letter-spacing:.26em; text-indent:.26em;
+    color:var(--gold-lt);
+    text-transform:uppercase;
+    margin:28px 0 2px;
+    padding-bottom:10px;
+    border-bottom:1px solid var(--gold-soft);
+    display:flex; align-items:center; gap:11px;
+  }
+  .subhead::before{ content:""; width:6px; height:6px; background:var(--gold); transform:rotate(45deg); flex:0 0 auto; }
+  .group:first-of-type .subhead{ margin-top:8px; }
+
+  /* dish row */
+  .dish{
+    width:100%;
+    border-collapse:collapse;
+    page-break-inside:avoid; break-inside:avoid;
+    margin:0;
+  }
+  .dish td{ vertical-align:top; padding:15px 0 14px; border-bottom:1px solid rgba(201,162,78,.14); }
+  .dish .c-name{ width:76%; padding-right:16px; }
+  .dish .c-price{ width:24%; text-align:right; white-space:nowrap; }
+
+  .d-it{
+    font-weight:600;
+    font-size:18.5px;
+    letter-spacing:.05em;
+    text-transform:uppercase;
+    line-height:1.14;
+    color:var(--ivory);
+    margin:0;
+  }
+  .serves{
+    display:inline-block;
+    font-family:var(--serif-display);
+    font-weight:500;
+    font-size:8.5px; letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--navy-3);
+    background:linear-gradient(180deg,var(--gold-lt),var(--gold));
+    border-radius:3px;
+    padding:2px 6px;
+    margin-left:8px;
+    vertical-align:middle;
+    transform:translateY(-2px);
+  }
+  .d-en{
+    display:block;
+    font-style:italic;
+    font-size:15px;
+    line-height:1.2;
+    color:var(--gold);
+    margin:4px 0 0;
+  }
+  .d-desc{
+    display:block;
+    font-size:14px;
+    line-height:1.34;
+    color:var(--cream);
+    margin:5px 0 0;
+    max-width:38ch;
+  }
+  .d-desc.en{ font-style:italic; opacity:.85; }
+
+  .price{
+    font-family:var(--serif-text);
+    font-weight:600;
+    font-size:23px;
+    line-height:1;
+    letter-spacing:.01em;
+    white-space:nowrap;
+  }
+  .price .cur{ font-size:14px; font-weight:600; margin-right:1px; vertical-align:1px; }
+  .unit{
+    font-family:var(--serif-display);
+    font-weight:500;
+    font-size:8.5px; letter-spacing:.10em;
+    text-transform:uppercase;
+    color:var(--cream);
+    margin-top:5px;
+  }
+
+  /* ============ ALLERGENI ============ */
+  .allerg{ padding:44px var(--pad) 8px; scroll-margin-top:58px; }
+  .allerg-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:12px 16px;
+    margin-top:24px;
+  }
+  .a-item{
+    display:flex; gap:12px; align-items:flex-start;
+    page-break-inside:avoid; break-inside:avoid;
+  }
+  .a-num{
+    flex:0 0 auto;
+    width:28px; height:28px; border-radius:50%;
+    border:1px solid var(--gold-soft-2);
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--serif-display);
+    font-weight:600; font-size:12px;
+    color:var(--gold-lt);
+    margin-top:1px;
+  }
+  .a-txt{ flex:1 1 auto; min-width:0; }
+  .a-txt b{
+    display:block;
+    font-weight:600; font-size:13.5px; letter-spacing:.02em;
+    text-transform:uppercase; line-height:1.16;
+    color:var(--ivory);
+  }
+  .a-txt span{
+    display:block; font-style:italic; font-size:12.5px;
+    color:var(--cream); line-height:1.2; margin-top:1px;
+  }
+
+  /* ============ CALLOUT / FOOTER ============ */
+  .callout{
+    margin:36px var(--pad) 0;
+    background:var(--panel);
+    border:1px solid var(--gold-soft);
+    border-left:4px solid var(--gold);
+    border-radius:0 8px 8px 0;
+    padding:20px 22px;
+    page-break-inside:avoid; break-inside:avoid;
+  }
+  .callout h4{
+    margin:0 0 9px;
+    font-family:var(--serif-display);
+    font-weight:600; font-size:12px; letter-spacing:.22em; text-indent:.22em;
+    text-transform:uppercase; color:var(--gold-lt);
+  }
+  .callout p{ margin:0 0 7px; font-size:14px; line-height:1.42; color:var(--cream); }
+  .callout p:last-child{ margin-bottom:0; }
+  .callout p i{ color:var(--gold); font-style:italic; }
+
+  .foot{
+    text-align:center; padding:46px var(--pad) 8px;
+  }
+  .foot-emblem{
+    width:78px; height:78px; margin:0 auto 16px;
+    border-radius:50%;
+    background-size:cover; background-position:center;
+    box-shadow:0 0 0 1px var(--gold-soft-2), 0 14px 36px rgba(0,0,0,.5);
+  }
+  .foot .fname{
+    font-family:var(--serif-display);
+    font-weight:600; font-size:17px; letter-spacing:.16em; text-indent:.16em;
+    margin:0 0 7px;
+  }
+  .foot .fline{
+    font-family:var(--serif-display);
+    font-weight:500; font-size:10.5px; letter-spacing:.30em; text-indent:.30em;
+    color:var(--cream);
+  }
+  .foot .fsmall{ margin-top:14px; font-style:italic; font-size:14px; color:var(--gold-lt); }
+
+  /* back-to-top */
+  .totop{
+    position:fixed; right:18px; bottom:18px; z-index:50;
+    width:46px; height:46px; border-radius:50%;
+    background:#081a36; border:1px solid var(--gold-soft-2);
+    color:var(--gold-lt); cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 8px 24px rgba(0,0,0,.45);
+    opacity:0; pointer-events:none; transition:opacity .25s ease;
+    font-size:18px;
+  }
+  .totop.show{ opacity:1; pointer-events:auto; }
+  @media (min-width:560px){ .totop{ right:calc(50% - 243px + 18px); } }
+
+  /* ============ PRINT / PDF ============ */
+  @media print{
+    @page{ size:A4; margin:13mm; }
+    body, .sheet{ background:var(--navy-1) !important; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    .sheet{ max-width:none; box-shadow:none; }
+    .nav, .totop{ display:none !important; }
+    .dish, .a-item, .callout, .subhead, .course-head{ page-break-inside:avoid; }
+    .course{ padding-left:0; padding-right:0; }
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <main class="sheet" id="top">
+
+    <!-- ===== HERO ===== -->
+    <header class="hero" data-screen-label="Hero">
+      <div class="brand-plate">
+        <img src="assets/logo.jpg" alt="ò Pinterrè — Ristorante · Ponza" />
+        <span class="frame"></span>
+        <span class="corner tl"></span><span class="corner tr"></span>
+        <span class="corner bl"></span><span class="corner br"></span>
+      </div>
+      <div class="hero-rule"><span class="au">SAPORI DI PONZA</span></div>
+      <p class="subbrand">I PROFUMI DEL MARE PONTINO</p>
+      <p class="tagline"><b>Mare.</b> Terra. <b>Passione.</b></p>
+    </header>
+
+    <!-- ===== STICKY NAV ===== -->
+    <nav class="nav" id="nav">
+      <div class="nav-inner" id="navInner"></div>
+    </nav>
+
+    <!-- ===== COURSES (rendered by JS) ===== -->
+    <div id="menuRoot"></div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="foot">
+      <div class="foot-emblem" style="background-image:url('assets/emblem.jpg')"></div>
+      <p class="fname au">ò PINTERRÈ</p>
+      <div class="fline">RISTORANTE · PONZA</div>
+      <div class="fsmall">Grazie · Buon appetito</div>
+    </footer>
+
+  </main>
+</div>
+
+<button class="totop" id="totop" aria-label="Torna su">↑</button>
+
+<script>
+/* =========================================================
+   DATA MODEL
+   ========================================================= */
+const MENU = [
+  { id:"antipasti", title:"Antipasti", kicker:"Per Cominciare", groups:[
+    { sub:"Di Mare", items:[
+      { it:"Crudo di Ponza", en:"", descIt:"Tartara di ricciola, gamberi rossi e scampi con limoni di Ponza", descEn:"Tartare of amberjack, red prawns and scampi with Ponza lemons", price:"30" },
+      { it:"Ostriche Gilardeau", en:"Gilardeau oysters", price:"6", unit:"l'una" },
+      { it:"Ostriche Fine d'Eclaire", en:"Oysters Fine d'Eclaire", price:"6", unit:"l'una" },
+      { it:"Ostriche Kiss", en:"Oysters Kiss", price:"6", unit:"l'una" },
+      { it:"Baccalà con scarole", en:"Salt cod with escarole", price:"22" },
+      { it:"Zuppetta di vongole con pecorino", en:"Clam soup with pecorino cheese", price:"22" },
+      { it:"Pesce azzurro marinato", en:"Marinated blue fish", price:"16" },
+      { it:"Carpaccio di baccalà", en:"Salt cod carpaccio", price:"16" },
+      { it:"Polpo verace", en:"", descIt:"Polpo cotto a bassa temperatura", descEn:"Slow-cooked octopus at low temperature", price:"22" },
+    ]},
+    { sub:"Di Terra", items:[
+      { it:"Zuppa di lenticchie di Ventotene", en:"", descIt:"Tiepida, con crostini e olio EVO locale", descEn:"Warm Ventotene lentil soup with croutons and local extra virgin olive oil", price:"14" },
+      { it:"Burrata con pomodorini", en:"Burrata with cherry tomatoes", price:"16" },
+      { it:"Parmigiana di melanzane", en:"Eggplant parmigiana", price:"14" },
+      { it:"Caprese con pomodori di Sorrento", en:"Caprese salad with Sorrento tomatoes", price:"14" },
+      { it:"Fresella ricca", en:"", descIt:"Olive itrane, pomodorini, mozzarella, insalata", descEn:"Frisella with Gaeta olives, cherry tomatoes, mozzarella and salad", price:"16" },
+      { it:"Bruschette miste", en:"Mixed bruschettas", descIt:"1 porzione · 3 bruschette", price:"12" },
+    ]},
+  ]},
+
+  { id:"primi", title:"Primi", kicker:"Paste & Risotti", groups:[
+    { sub:"Di Mare", items:[
+      { it:"Spaghetti alla Ponzesana", en:"", descIt:"Alici fresche, pomodorini del piennolo, aglio, olio e peperoncino", descEn:"Fresh anchovies, piennolo cherry tomatoes, garlic, olive oil and chili pepper", price:"16" },
+      { it:"Spaghetti alle vongole", en:"Spaghetti with clams", price:"25" },
+      { it:"Candele con genovese di mare", en:"Candela pasta with seafood Genovese sauce", price:"22" },
+      { it:"Paccheri allo scoglio", en:"Paccheri with mixed seafood", price:"25" },
+      { it:"Risotto alla pescatora", en:"Seafood risotto", serves:"per 2", price:"50" },
+      { it:"Pasta a scelta con astice", en:"Pasta of your choice with lobster", serves:"per 2", price:"60" },
+      { it:"Pasta con aragosta locale", en:"Pasta with local spiny lobster", price:"25", unit:"l'etto" },
+    ]},
+    { sub:"Di Terra", items:[
+      { it:"Spaghetti con pomodorino fresco", en:"Spaghetti with fresh cherry tomatoes", price:"12" },
+      { it:"Gnocchi in tegamino", en:"Baked gnocchi with buffalo mozzarella", descIt:"Con mozzarella di bufala", price:"12" },
+      { it:"Pasta alla Nerano", en:"Pasta with zucchini and Provolone del Monaco", descIt:"Zucchine e Provolone del Monaco", price:"18" },
+      { it:"Scarpariello", en:"", descIt:"Pomodoro fresco San Marzano e formaggio di pecora", descEn:"With fresh San Marzano tomatoes and sheep cheese", price:"18" },
+    ]},
+  ]},
+
+  { id:"secondi", title:"Secondi", kicker:"Dal Mare e dalla Terra", groups:[
+    { sub:"Di Mare", items:[
+      { it:"Pesce bianco del giorno", en:"Catch of the day", price:"80", unit:"l'etto" },
+      { it:"Pignatiello", en:"", descIt:"Con polpo, scampi, gamberi e frutti di mare", descEn:"With octopus, scampi, prawns and seafood", price:"30" },
+      { it:"Frittura di pesce", en:"Mixed fried seafood", price:"20" },
+      { it:"Pesce spada alla brace", en:"Grilled swordfish", price:"7", unit:"l'etto" },
+      { it:"Ricciola alla brace", en:"Grilled amberjack", price:"7", unit:"l'etto" },
+      { it:"Tagliata di tonno", en:"Sliced tuna steak", price:"7", unit:"l'etto" },
+      { it:"Calamari alla griglia", en:"Grilled calamari", price:"7", unit:"l'etto" },
+      { it:"Baccalà alla livornese", en:"Livorno-style salt cod", price:"7", unit:"l'etto" },
+    ]},
+    { sub:"Di Terra", items:[
+      { it:"Tagliata di scottona", en:"Sliced beef steak", price:"25" },
+      { it:"Filetto di manzo", en:"Beef fillet", price:"30" },
+    ]},
+  ]},
+
+  { id:"contorni", title:"Contorni", kicker:"Per Accompagnare", groups:[
+    { sub:"", items:[
+      { it:"Verdure grigliate", en:"Grilled vegetables", price:"12" },
+      { it:"Patate fritte", en:"French fries", price:"7" },
+      { it:"Misticanza", en:"Mixed garden greens", price:"7" },
+    ]},
+  ]},
+
+  { id:"dolci", title:"Dolci", kicker:"Il Finale", groups:[
+    { sub:"", items:[
+      { it:"Frutta di stagione", en:"Seasonal fruit", price:"8" },
+      { it:"Pastiera", en:"Neapolitan pastiera tart", price:"8" },
+      { it:"Babà", en:"Rum baba", price:"8" },
+      { it:"Delizia al limone", en:"Lemon delight", price:"8" },
+      { it:"Cassata scomposta", en:"Deconstructed cassata", price:"8" },
+      { it:"Caprese", en:"Chocolate & almond caprese cake", price:"8" },
+      { it:"Sorbetto al limone", en:"Lemon sorbet", descIt:"Con zeste di arance e bergamotto", descEn:"With orange zest and bergamot", price:"8" },
+    ]},
+  ]},
+];
+
+const ALLERGENS = [
+  ["Cereali contenenti glutine","Cereals containing gluten"],
+  ["Crostacei","Crustaceans"],
+  ["Uova","Eggs"],
+  ["Pesce","Fish"],
+  ["Arachidi","Peanuts"],
+  ["Soia","Soya"],
+  ["Latte","Milk"],
+  ["Frutta a guscio","Tree nuts"],
+  ["Sedano","Celery"],
+  ["Senape","Mustard"],
+  ["Semi di sesamo","Sesame seeds"],
+  ["Anidride solforosa e solfiti","Sulphur dioxide & sulphites"],
+  ["Molluschi","Molluscs"],
+];
+
+/* ============ RENDER ============ */
+function priceCell(item){
+  const unit = item.unit ? `<div class="unit">${item.unit}</div>` : "";
+  return `<div class="price au"><span class="cur">€</span>${item.price}</div>${unit}`;
+}
+function dishRow(item){
+  const serves = item.serves ? `<span class="serves">${item.serves} pers.</span>` : "";
+  const en = item.en ? `<span class="d-en">${item.en}</span>` : "";
+  let desc = "";
+  if(item.descIt) desc += `<span class="d-desc it">${item.descIt}</span>`;
+  if(item.descEn) desc += `<span class="d-desc en">${item.descEn}</span>`;
+  return `<table class="dish"><tr>
+    <td class="c-name">
+      <p class="d-it">${item.it}${serves}</p>
+      ${en}${desc}
+    </td>
+    <td class="c-price">${priceCell(item)}</td>
+  </tr></table>`;
+}
+function courseSection(course){
+  const groups = course.groups.map(g=>{
+    const head = g.sub ? `<div class="subhead">${g.sub}</div>` : "";
+    return `<div class="group">${head}${g.items.map(dishRow).join("")}</div>`;
+  }).join("");
+  const kicker = course.kicker ? `<span class="course-kicker">${course.kicker}</span>` : "";
+  return `<section class="course" id="sec-${course.id}" data-screen-label="${course.title}">
+    <div class="course-head">
+      ${kicker}
+      <h2 class="course-title au">${course.title.toUpperCase()}</h2>
+      <div class="course-glyph"><i></i></div>
+    </div>
+    ${groups}
+  </section>`;
+}
+
+function allergenSection(){
+  const items = ALLERGENS.map((a,i)=>`
+    <div class="a-item">
+      <div class="a-num">${i+1}</div>
+      <div class="a-txt"><b>${a[0]}</b><span>${a[1]}</span></div>
+    </div>`).join("");
+  return `<section class="allerg" id="sec-allergeni" data-screen-label="Allergeni">
+    <div class="course-head">
+      <span class="course-kicker">Informazioni</span>
+      <h2 class="course-title au">ALLERGENI</h2>
+      <div class="course-glyph"><i></i></div>
+    </div>
+    <div class="allerg-grid">${items}</div>
+    <div class="callout">
+      <h4>Note · Notes</h4>
+      <p>Alcuni prodotti potrebbero essere <b>surgelati all'origine</b> o abbattuti in conformità al Reg. CE 853/2004.<br><i>Some products may be frozen at source in accordance with EC Reg. 853/2004.</i></p>
+      <p>Per qualsiasi allergia o intolleranza chiedi al personale di sala.<br><i>For any allergy or intolerance please ask our staff.</i></p>
+    </div>
+  </section>`;
+}
+
+/* build DOM */
+const root = document.getElementById("menuRoot");
+root.innerHTML = MENU.map(courseSection).join("") + allergenSection();
+
+/* nav */
+const navItems = [...MENU.map(c=>({id:`sec-${c.id}`, label:c.title})), {id:"sec-allergeni", label:"Allergeni"}];
+const navInner = document.getElementById("navInner");
+navInner.innerHTML = navItems.map(n=>`<button data-target="${n.id}">${n.label.toUpperCase()}</button>`).join("");
+const navBtns = [...navInner.querySelectorAll("button")];
+const navEl = document.getElementById("nav");
+
+function navHeight(){ return navEl.getBoundingClientRect().height; }
+navBtns.forEach(b=>{
+  b.addEventListener("click", ()=>{
+    const el = document.getElementById(b.dataset.target);
+    const y = el.getBoundingClientRect().top + window.scrollY - navHeight() + 1;
+    window.scrollTo({ top:y, behavior:"smooth" });
+  });
+});
+
+/* scroll-spy */
+const sections = navItems.map(n=>document.getElementById(n.id));
+function setActive(id){
+  navBtns.forEach(b=>{
+    const on = b.dataset.target===id;
+    b.classList.toggle("active", on);
+    if(on){
+      const r = b.getBoundingClientRect(), pr = navInner.getBoundingClientRect();
+      if(r.left < pr.left+8 || r.right > pr.right-8){
+        navInner.scrollTo({ left: navInner.scrollLeft + (r.left - pr.left) - pr.width/2 + r.width/2, behavior:"smooth" });
+      }
+    }
+  });
+}
+function onScroll(){
+  const probe = navHeight() + 40;
+  let current = sections[0].id;
+  for(const s of sections){
+    if(s.getBoundingClientRect().top <= probe) current = s.id;
+  }
+  setActive(current);
+  document.getElementById("totop").classList.toggle("show", window.scrollY > 600);
+}
+window.addEventListener("scroll", onScroll, { passive:true });
+window.addEventListener("resize", onScroll);
+onScroll();
+
+document.getElementById("totop").addEventListener("click", ()=>{
+  window.scrollTo({ top:0, behavior:"smooth" });
+});
+</script>
+</body>
+</html>
